@@ -116,7 +116,7 @@ addEventListener("pointermove",function(e){
   moved=Math.max(moved,Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy));
   if(moved>6)hero.classList.add("drag");
   X+=dx;vx=dx;
-  if(!touch){cols.forEach(function(c){c.y-=dy});vy=-dy}
+  cols.forEach(function(c){c.y-=dy});vy=-dy
 });
 addEventListener("pointerup",function(){down=false;hero.classList.remove("drag")});
 addEventListener("pointercancel",function(){down=false;hero.classList.remove("drag")});

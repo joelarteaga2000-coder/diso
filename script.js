@@ -23,13 +23,43 @@ var IC={
 var N=[
  {n:"Barberías",s:["barber-basic","barber-premium","barber-pro"],i:["tijeras","poste","peine"],l:["barber-basic","barber-premium","barber-pro"],c:[["#14120f","#d6a84f"],["#f1ece3","#1c1b19"],["#e1dbd0","#1c1b19"]]},
  {n:"Dentistas",s:["dentista-basica","dentista-premium","dentista-pro"],i:["muela","cepillo","sonrisa"],l:["dentista-basica","dentista-premium","dentista-pro"],c:[["#e8edeb","#1c1b19"],["#def1fb","#16212b"],["#e2f1df","#1e2a22"]]},
- {n:"Salón de belleza",s:["esteticas-basic","esteticas-premium","esteticas-pro"],i:["espejo","secador","labial"],c:[["#f4dcd7","#8b3a4a"],["#2a1a21","#e9b5ba"],["#e8dff5","#5a3989"]]},
- {n:"Médicos",s:["medico-basic","medico-premium","medico-pro"],i:["cruz","estetoscopio","pulso"],c:[["#e4f1ec","#1b6a54"],["#0c3a5c","#ffffff"],["#f2f6fa","#1b4fa2"]]},
- {n:"Restaurantes",s:["restaurantes-basic","restaurantes-premium","restaurantes-pro"],i:["cubiertos","cloche","copa"],c:[["#7b2015","#f6e8c9"],["#1d1912","#e3a53b"],["#25493a","#f3ebd9"]]},
- {n:"Uñas",s:["u-as-basic","u-as-premium","u-as-pro"],i:["esmalte","una","brillo"],c:[["#f7cad4","#7b1f3e"],["#19191b","#ff8fb2"],["#d9c8f3","#3c2a6a"]]}];
+ {n:"Salón de belleza",s:["esteticas-basic","esteticas-premium","esteticas-pro"],i:["espejo","secador","labial"],l:["esteticas-basic", "esteticas-premium", "esteticas-pro"],c:[["#f4efe6","#000"],["#f6f1fc","#000"],["#ddd5c9","#000"]]},
+ {n:"Médicos",s:["medico-basic","medico-premium","medico-pro"],i:["cruz","estetoscopio","pulso"],l:["medico-basic", "medico-premium", "medico-pro"],c:[["#eaf2ff","#000"],["#dfe9e8","#000"],["#050b14","#000"]]},
+ {n:"Restaurantes",s:["restaurantes-basic","restaurantes-premium","restaurantes-pro"],i:["cubiertos","cloche","copa"],l:["restaurantes-basic", "restaurantes-premium", "restaurantes-pro"],c:[["#f5eddc","#000"],["#fcfaf6","#000"],["#131110","#000"]]},
+ {n:"Uñas",s:["u-as-basic","u-as-premium","u-as-pro"],i:["esmalte","una","brillo"],l:["u-as-basic", "u-as-premium", "u-as-pro"],c:[["#fbe9ec","#000"],["#fbf8f1","#000"],["#fff0f6","#000"]]}];
 var $=function(s){return document.querySelector(s)};
 var wa=function(t){return"https://wa.me/"+WA+"?text="+encodeURIComponent(t)};
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* CARGA: contador + nichos + cortina */
+var ld=$("#loader"),ldNum=$("#ldNum"),ldBar=$("#ldBar"),ldWord=$("#ldWord");
+var WORDS=["Barberías","Dentistas","Salón de belleza","Médicos","Restaurantes","Uñas","$1,300 MXN"];
+var finished=false;
+function endLoader(){
+  if(finished)return;finished=true;
+  document.body.classList.remove("loading");document.body.classList.add("intro");
+  ld.classList.add("done");
+  setTimeout(function(){ld.classList.add("gone");document.body.classList.remove("intro")},2600);
+}
+if(!ld||reduce){document.body.classList.remove("loading");if(ld)ld.classList.add("gone")}
+else{
+  var t0=performance.now(),loaded=document.readyState==="complete",wi=0,shown=0,MIN=2300;
+  var fontsOk=!document.fonts||!document.fonts.ready?Promise.resolve():document.fonts.ready;
+  function mark(){loaded=true}
+  addEventListener("load",mark);
+  fontsOk.then(function(){if(document.readyState==="complete")mark()});
+  var wt=setInterval(function(){wi=Math.min(wi+1,WORDS.length-1);ldWord.textContent=WORDS[wi];
+    var n=ldWord.cloneNode(true);ldWord.parentNode.replaceChild(n,ldWord);ldWord=n;ldWord.id="ldWord"},330);
+  (function tick(now){
+    var e=now-t0,p=Math.min(e/MIN,1),eased=1-Math.pow(1-p,2.2),v=eased*100;
+    if(!loaded)v=Math.min(v,92);
+    shown+=(v-shown)*.25;var n=Math.min(100,Math.round(shown));
+    ldNum.textContent=n;ldBar.style.width=shown.toFixed(1)+"%";
+    if(shown>=99.2&&loaded&&e>=MIN){clearInterval(wt);ldNum.textContent=100;ldBar.style.width="100%";setTimeout(endLoader,260);return}
+    requestAnimationFrame(tick);
+  })(performance.now());
+  setTimeout(endLoader,7000);
+}
 
 /* MENU */
 var mb=$("#menuBtn"),mn=$("#menu"),ml=$("#menuLbl");
@@ -73,6 +103,7 @@ function frame(){
   });
   vy*=.93;requestAnimationFrame(frame);
 }
+cols.forEach(function(c){c.tr.querySelectorAll(".card").forEach(function(k){k.style.setProperty("--d",(c.g%6)*.08+.55+"s")})});
 layout();addEventListener("resize",layout);addEventListener("load",layout);
 requestAnimationFrame(frame);
 
@@ -103,7 +134,7 @@ sh.addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   var i=+b.dataset.i;sh.classList.remove("open");fb.setAttribute("aria-expanded",false);
   if(i<0)return;
-  var want=vw/2-cw/2-i*colW,cur=X,k=Math.round((cur-want)/total);
+  var want=vw/2-cw/2-i*colW+colW,cur=X,k=Math.round((cur-want)/total);
   target=want+k*total;
 });
 

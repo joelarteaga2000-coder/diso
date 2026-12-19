@@ -98,3 +98,30 @@ footer strong{color:var(--text);font:800 13px/1 var(--display);text-transform:up
 @media(max-width:900px){.cards{grid-template-columns:1fr}.sec{padding:90px var(--pad)}.filter-btn{width:130px;height:130px;padding-bottom:62px}}
 @media(max-width:600px){.hint,.tag{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* LOADER */
+body.loading{overflow:hidden}
+#loader{position:fixed;inset:0;z-index:2000;background:#090a09;color:var(--text);display:flex;flex-direction:column;justify-content:space-between;padding:14px var(--pad) 0;
+  border-bottom-left-radius:0 0;border-bottom-right-radius:0 0;transition:transform 1.05s cubic-bezier(.77,0,.18,1),border-radius 1.05s cubic-bezier(.77,0,.18,1);overflow:hidden}
+#loader::before{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(232,32,47,.55),transparent);pointer-events:none;transition:opacity .6s}
+#loader.done{transform:translateY(-100%);border-bottom-left-radius:50% 14vh;border-bottom-right-radius:50% 14vh}
+#loader.gone{display:none}
+.ld-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.ld-logo{height:50px;border:1px solid var(--line);border-radius:3px;display:flex;align-items:center;padding:0 16px}
+.ld-logo img{height:28px;width:auto}
+.ld-price{text-align:right;font:500 14px/1.35 var(--body);color:var(--muted)}
+.ld-word{position:relative;z-index:1;font:800 clamp(26px,6vw,84px)/1 var(--display);text-transform:uppercase;text-align:center;overflow:hidden;height:1.15em}
+.ld-word span{display:block;animation:wrd .33s cubic-bezier(.2,.7,.2,1)}
+@keyframes wrd{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+.ld-bottom{position:relative;z-index:1;padding-bottom:26px}
+.ld-num{font:800 clamp(88px,26vw,330px)/.85 var(--display);letter-spacing:-.05em;display:flex;align-items:flex-start}
+.ld-num i{font-style:normal;font-size:.28em;margin:.16em 0 0 .06em;color:var(--red2)}
+.ld-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.1);z-index:2}
+.ld-bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--red2) 70%,#fff)}
+/* entrada de las tarjetas */
+.loading .card{opacity:0}
+.intro .card{animation:cin 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes cin{from{opacity:0;transform:translateY(80px) scale(.95)}to{opacity:1;transform:none}}
+.intro .topbar{animation:tin .8s .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#loader{display:none}.loading .card{opacity:1}.intro .card,.intro .topbar{animation:none}body.loading{overflow:auto}}

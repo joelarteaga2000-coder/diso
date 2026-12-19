@@ -9,7 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="loading">
+<noscript><style>#loader{display:none}.loading .card{opacity:1!important}</style></noscript>
+<div id="loader" aria-hidden="true">
+  <div class="ld-top"><span class="ld-logo"><img src="logo-diso.png" alt=""></span><span class="ld-price">$1,300 MXN<br>dominio incluido</span></div>
+  <div class="ld-word"><span id="ldWord">Barberías</span></div>
+  <div class="ld-bottom"><div class="ld-num"><span id="ldNum">0</span><i>%</i></div></div>
+  <div class="ld-bar"><b id="ldBar"></b></div>
+</div>
 <header class="topbar">
   <a class="logo-box" href="#inicio" aria-label="DISO, inicio"><img src="logo-diso.png" alt="DISO Web Studio"></a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span id="menuLbl">Menú</span>
